@@ -268,7 +268,7 @@ I would start earlier, test each small change, and update my development log aft
 
 **Your Answer:** *(5-7 sentences)*
 
-[Write your answer here.]
+[I learned how synchronization helps threads work together safely. Before adding the locks, my program had race conditions and incorrect results. I used ReentrantLock to protect the critical sections in the ready queue and shared statistics. I also learned how try/finally makes sure that the lock is released. Using a semaphore helped me replace busy waiting with blocking. After completing the three features, all four verification checks passed.]
 
 ## Question 2: What was the most challenging part of this assignment?
 
@@ -276,7 +276,7 @@ I would start earlier, test each small change, and update my development log aft
 
 **Your Answer:** *(5-7 sentences)*
 
-[Write your answer here.]
+[The most challenging part was fixing the errors and running the program correctly. I faced some problems with missing imports and method declarations. I also had a problem running the updated code in VS Code. It was difficult to know if the results were from the old or new code. I solved the problem by compiling and running the program using the terminal. After that, I was able to test my changes correctly.]
 
 ## Question 3: How did you overcome the challenges you faced?
 
@@ -284,7 +284,7 @@ I would start earlier, test each small change, and update my development log aft
 
 **Your Answer:** *(5-7 sentences)*
 
-[Write your answer here.]
+[I divided the assignment into small steps to make it easier. I worked on each feature separately and reviewed my changes. When I found an error, I checked the code and asked for help to understand the problem. I compared the results before and after adding the locks. I also tested the final program five times to check that it worked correctly. This helped me understand my mistakes and improve the code.]
 
 ## Question 4: Where can synchronization concepts be applied in real-world applications?
 
@@ -292,19 +292,19 @@ I would start earlier, test each small change, and update my development log aft
 
 **Your Answer:** *(5-7 sentences)*
 
-[Write your answer here.]
+[Synchronization can be used in many real-world applications. For example, banks use locks to protect account balances during money transfers. Ticket booking systems can use locks to prevent two users from booking the same seat. A semaphore can be used to control access to a limited number of resources. Online games can also use synchronization to protect shared data between players. These examples are similar to protecting the shared ready queue and statistics in my assignment.]
 
 ### Optional: What would you like to learn more about?
 
-[Any topics related to synchronization or operating systems that you're curious about?]
+[Deadlock prevention and thread synchronization.]
 
 ### Optional: How confident do you feel about synchronization concepts now?
 
-[Beginner / Intermediate / Confident. What do you understand well? What needs more practice?]
+[Intermediate. I understand locks and semaphores, but I need more practice.]
 
 ### Optional: Feedback on the assignment
 
-[Any comments? Was it helpful? Too easy or hard? Suggestions?]
+[The assignment was challenging but helpful because it connected Chapter 5 with real programming.]
 
 ---
 
@@ -326,20 +326,26 @@ I would start earlier, test each small change, and update my development log aft
 
 **Your Answer:** *(3-5 sentences)*
 
-[Write your answer here.]
+[In my original program, the expected context switch count was 28, but the observed value was 0 because the CPU threads encountered errors. After fixing the ready queue, the context switch count improved to 24, but some updates were still lost. This can happen when two CPUs read the same counter value before either of them writes the new value. RaceWindow.pause() makes this problem easier to observe, but it can also happen on a real machine without it. This bug is difficult to detect because the results depend on thread execution timing.]
 
 Verification block of the **original starter**:
 ```
-[Paste the verification block (or the exception/watchdog message) of the starter here]
+[Context Switches:     Expected: 28     Observed: 0
+Completed Processes:  Expected: 13     Observed: 0
+Total Service Time:   Expected: 40011  Observed: 0
+Busy-waiting Polls:    Expected: 0      Observed: 0]
 ```
 
 Verification block of **my final version**:
 ```
-[Paste the verification block of your final version here (all lines ✔)]
+[Context Switches:     Expected: 28     Observed: 28     
+Completed Processes:  Expected: 13     Observed: 13     
+Total Service Time:   Expected: 40011  Observed: 40011  
+Busy-waiting Polls:    Expected: 0      Observed: 0      ]
 ```
 
 **Explanation of the timeline:**
-[Explain the lost update step by step.]
+[For example, CPU-1 reads contextSwitchCount = 10 and executes RaceWindow.pause(). CPU-2 also reads the value 10 before CPU-1 updates it. CPU-1 writes 11, and CPU-2 writes 11. The final value becomes 11 instead of 12, so one increment is lost.]
 
 ## Question 2: Critical Sections and Lock Granularity
 
@@ -349,12 +355,17 @@ Verification block of **my final version**:
 
 **Your Answer:** *(3-5 sentences)*
 
-[Write your answer here.]
+[I used queueLock to protect the ready queue and statsLock to protect the three shared statistics. I chose one lock for all statistics because it is simpler to manage, but it reduces parallel access to independent counters. I used a separate lock for the ready queue to reduce unnecessary waiting between queue operations and statistics updates. Mutual exclusion is achieved because only one thread can hold each lock at a time, and finally ensures that the lock is released. This supports progress, but the default non-fair ReentrantLock does not guarantee bounded waiting.]
 
 | Critical section (variable / method) | Lock used | Why it needs protection |
 |---|---|---|
-| [e.g., `ReadyQueue.poll()`] | [lock name] | [reason] |
-| [...] | [...] | [...] |
+| ReadyQueue.add() | queueLock | Protect adding processes to the queue and map |
+| ReadyQueue.poll() | queueLock | Prevent CPUs from taking the same thread |
+| ReadyQueue.processOf() | queueLock | Protect reading the shared map |
+| ReadyQueue.snapshot() | queueLock | Prevent changes while reading the queue |
+| contextSwitchCount | statsLock | Prevent lost updates and unsafe reads |
+| completedProcessCount | statsLock | Protect the completed process count |
+| totalServiceTime | statsLock | Prevent lost service time updates |
 
 ## Question 3: Busy Waiting vs Semaphore
 
@@ -364,7 +375,7 @@ Verification block of **my final version**:
 
 **Your Answer:** *(3-5 sentences)*
 
-[Write your answer here.]
+[The original program repeatedly checked the ready queue and slept for 20 ms when it was empty, which wasted CPU time. My original run recorded 0 busy-waiting polls because the CPU threads encountered errors, but after Feature 2 it recorded 8 polls. I created availableProcesses with an initial value of 0 because the queue was empty, and after adding the 13 initial processes it had 13 permits, assuming no CPU had acquired a permit yet. The CPUs now use acquire() to wait instead of repeatedly checking the queue, and add() uses release() to signal available work. When all processes finish, wakeAllCPUs() releases four permits so the waiting CPUs can terminate instead of waiting forever.]
 
 ## Question 4: Classical Problems and Deadlock
 
@@ -375,24 +386,25 @@ Verification block of **my final version**:
 **Your Answer:** *(3-5 sentences)*
 
 **Classical problem and roles**:
-[Name the problem; who is the producer, who is the consumer?]
+[This simulation represents the Producer-Consumer problem. The main thread produces processes, while the CPUs consume them from the ready queue, and CPUs also become producers when they return unfinished processes.]
 
 **Semaphores for a bounded queue (name and initial value)**:
-[Name the three semaphores and their initial values.]
+[For a bounded queue with capacity K, the three semaphores are mutex = 1, empty = K, and full = 0.]
 
 **Deadlock scenario and prevention**:
-[Describe the scenario and the necessary condition you would break.]
+[A deadlock can happen when a producer holds the mutex and waits for an empty slot while the consumer needs the same mutex to remove a process. We can prevent this scenario by acquiring the empty or full semaphore before acquiring the mutex, which breaks the circular wait condition.]
 
 ## Summary
 
 **Key concepts I understood through these questions:**
-1.
-2.
-3.
+1. Race conditions and critical sections.
+2. Mutual exclusion using ReentrantLock.
+3. Counting semaphores and deadlock prevention.
 
 **Concepts I need to study more:**
-1.
-2.
+1. Lock fairness and bounded waiting.
+2. Advanced deadlock prevention techniques.
+
 
 ---
 
