@@ -32,11 +32,11 @@
 
 | Field | Your Answer |
 |-------|-------------|
-| **Full Name** | [Write your full name here] |
-| **Student ID** | [Write your student ID here] |
-| **University Email** | [yourid]@std.psau.edu.sa |
-| **GitHub Username** | [your-github-username] |
-| **Repository Link** | [Paste your repository link here] |
+| **Full Name** | [Osama Mohammed Altamimi] |
+| **Student ID** | [446050713] |
+| **University Email** | [446050713]@std.psau.edu.sa |
+| **GitHub Username** | [Osama-1T] |
+| **Repository Link** | [https://github.com/Osama-1T/OS-Assignment3-Osama-Altamimi] |
  
 ---
 
@@ -132,70 +132,94 @@
 
 ## Your Development Log
 
-### Entry 1 - [Date and Time]
+### Entry 1 - [11/26 - 6:02 pm]
 **What I did**:
-
+Set up my GitHub repository.
 **Details**:
+- Forked the starter repository and renamed it.
+- Opened the project in VS Code.
+- Changed the student ID to my own ID.
+- Ran the original program and saved screenshots of the output.
 
 **Challenges**:
+VS Code crashed, and I had a connection problem when pushing my first commit.
 
 **Solution**:
+ I reopened VS Code and continued working on the project.
 
 **Time spent**:
-
+one hour 
 ---
 
-### Entry 2 - [Date and Time]
+### Entry 2 - [11/26.27 - 6:17 Am]
 **What I did**:
-
+Implemented Feature 1.
 **Details**:
+- Added a ReentrantLock called queueLock.
+- Protected add(), poll(), processOf(), and snapshot().
+- Used try/finally to release the lock safely.
 
 **Challenges**:
+I needed to understand which parts of the ready queue were critical sections.
 
 **Solution**:
+I used the same lock to protect all accesses to the list and map.
 
 **Time spent**:
-
+one hour to one and half
 ---
 
-### Entry 3 - [Date and Time]
+### Entry 3 - [11/27 - 6:17 Am]
 **What I did**:
-
+Fixed compilation and execution problems.
 **Details**:
+Fixed missing and duplicate imports.
+- Fixed the duplicate declaration of the add() method.
+- Compiled and ran the program using the terminal.
+- All 13 processes completed after Feature 1.
 
 **Challenges**:
+ The program was showing old results in the Debug Console.
 
 **Solution**:
+ I used javac to compile the updated code and java to run it again.
 
 **Time spent**:
-
+one hour to one and 45 min .
 ---
 
-### Entry 4 - [Date and Time]
-**What I did**:
+### Entry 4 - [11/27 - 6:32]
+
+**What I did**: Implemented Feature 2.
 
 **Details**:
+- Added a ReentrantLock called statsLock.
+- Protected the three shared statistics.
+- Protected both reading and writing methods.
+- Context switches reached 28, and total service time reached 40011 ms.
 
-**Challenges**:
+**Challenges**: I had to choose between one lock and multiple locks.
 
-**Solution**:
+**Solution**: I used one lock for all three statistics because it was simpler to manage and understand.
 
-**Time spent**:
+**Time spent**: [ one hour]
 
 ---
+### Entry 5 - [11/27 - 6:50]
 
-### Entry 5 - [Date and Time]
-**What I did**:
+**What I did**: Implemented Feature 3 and tested the final program.
 
 **Details**:
+- Created a counting semaphore with an initial value of zero.
+- Used acquire() and release() to replace busy waiting.
+- Added wakeAllCPUs() for clean shutdown.
+- Tested the final program five times.
 
-**Challenges**:
+**Challenges**: I needed to make sure that waiting CPUs could terminate after the last process finished.
 
-**Solution**:
+**Solution**: I released additional permits when all processes were completed. All four verification checks passed, and busy-waiting polls became zero.
 
-**Time spent**:
-
----
+**Time spent**: [less than one hour]
 
 ### Entry 6 - [Optional - Date and Time]
 **What I did**:
@@ -214,14 +238,18 @@
 
 > 💡 **TIP:** Fill this in **last**, after all entries are written.
 
-**Total time spent on assignment**: [X hours]
+**Total time spent on assignment**: [3 hours]
 
 **Most challenging part**:
-
+- Created a counting semaphore with an initial value of zero.
+- Used acquire() and release() to replace busy waiting.
+- Added wakeAllCPUs() for clean shutdown.
+- Teste
 **Most interesting learning**:
+I needed to make sure that waiting CPUs could terminate after the last process finished.
 
 **What I would do differently next time**:
-
+I would start earlier, test each small change, and update my development log after every work session.
 ---
 
 # Part B: Reflection (0.5 mark)
