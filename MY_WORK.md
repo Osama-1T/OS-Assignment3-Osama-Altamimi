@@ -42,7 +42,7 @@
 
 ## 🎥 Video Link
 
-**Video Link**: [Paste your video link here]
+**Video Link**: [https://drive.google.com/file/d/1l5jm40J9KCgX7rDxRjoBNV7mE_LdAXIO/view?usp=sharing]
 
 > ⚠️ **WARNING:** The video must be **publicly accessible** ("Anyone with the link can view") on **Google Drive**, **YouTube (Unlisted or Public)** or any other cloud file-sharing system. A private, restricted or broken link counts as a **missing video (-1 mark)**.
 >
@@ -413,33 +413,33 @@ Busy-waiting Polls:    Expected: 0      Observed: 0      ]
 > ⚠️ **WARNING:** Go through every line. Blackboard does not accept submissions after the deadline, which is **November 14, 2026**.
 
 **Repository**
-- [ ] Repository is **PUBLIC** (Settings → Danger Zone → Visibility)
-- [ ] Repository is renamed to `OS-Assignment3-YourFirstName-YourLastName`
-- [ ] GitHub account uses the university email (`@std.psau.edu.sa`)
+- [ok] Repository is **PUBLIC** (Settings → Danger Zone → Visibility)
+- [ok ] Repository is renamed to `OS-Assignment3-YourFirstName-YourLastName`
+- [ok ] GitHub account uses the university email (`@std.psau.edu.sa`)
 
 **Code**
-- [ ] Student ID is set in `SchedulerSimulationSync.java` (line 304)
-- [ ] My code is based **only** on the starter of this repository (nothing copied from previous assignments)
-- [ ] Code compiles and runs with no errors, and terminates by itself (no `⛔ WATCHDOG`)
-- [ ] Feature 1 (ready queue lock), Feature 2 (statistics locks) and Feature 3 (semaphore, no busy waiting) all work
-- [ ] **The four verification lines are ✔ in 5 consecutive runs**
-- [ ] Every lock is released in a `finally` block
-- [ ] `RaceWindow`, `Config`, the verification block and the watchdog are **unchanged**
-- [ ] Each feature has clear comments
+- [ ok] Student ID is set in `SchedulerSimulationSync.java` (line 304)
+- [ok ] My code is based **only** on the starter of this repository (nothing copied from previous assignments)
+- [ ok] Code compiles and runs with no errors, and terminates by itself (no `⛔ WATCHDOG`)
+- [ok ] Feature 1 (ready queue lock), Feature 2 (statistics locks) and Feature 3 (semaphore, no busy waiting) all work
+- [ok ] **The four verification lines are ✔ in 5 consecutive runs**
+- [ ok] Every lock is released in a `finally` block
+- [ ok] `RaceWindow`, `Config`, the verification block and the watchdog are **unchanged**
+- [ ok] Each feature has clear comments
 
 **Commits**
-- [ ] **At least 4 meaningful commits, ideally 7 or more**
-- [ ] **One commit per feature**
-- [ ] Commits are spread over **different dates** (not all in the last hour)
-- [ ] Everything is **pushed** to GitHub
+- [ok ] **At least 4 meaningful commits, ideally 7 or more**
+- [ ok] **One commit per feature**
+- [ ok] Commits are spread over **different dates** (not all in the last hour)
+- [ ok] Everything is **pushed** to GitHub
 
 **This file (`MY_WORK.md`)**
-- [ ] Full name and student ID filled in at the top
-- [ ] Development log has **5+ entries** on different dates
-- [ ] Reflection: 4 questions, 5-7 sentences each
-- [ ] Technical answers: 4 questions, 3-5 sentences each, with examples from **your** output (starter output **and** final output pasted in Question 1)
-- [ ] No `[...]` placeholders left
-- [ ] No section headers deleted
+- [ ok] Full name and student ID filled in at the top
+- [ ok] Development log has **5+ entries** on different dates
+- [ ok] Reflection: 4 questions, 5-7 sentences each
+- [ok ] Technical answers: 4 questions, 3-5 sentences each, with examples from **your** output (starter output **and** final output pasted in Question 1)
+- [ ok] No `[...]` placeholders left
+- [ ok] No section headers deleted
 
 **Video**
 - [ ] 2-3 minutes long, named `StudentID_Assignment3_Demo.mp4`
